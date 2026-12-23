@@ -822,6 +822,7 @@ namespace CursorFlowApp
             l.Font = UiFonts.Make(7.6f, FontStyle.Bold);
             l.Location = new Point(S(x), S(y));
             l.AutoSize = true;
+            l.UseMnemonic = false;
             parent.Controls.Add(l);
             return l;
         }
@@ -841,6 +842,7 @@ namespace CursorFlowApp
             l.Font = UiFonts.Make(8.8f, FontStyle.Regular);
             l.Location = new Point(S(x), S(y));
             l.AutoSize = true;
+            l.UseMnemonic = false;
             parent.Controls.Add(l);
             return l;
         }

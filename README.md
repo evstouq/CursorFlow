@@ -37,9 +37,10 @@
 ### Build
 No installations required — Windows ships with `csc.exe`:
 ```bat
-build.bat
+build.bat        :: Windows x64 -> CursorFlow.exe
+build_arm64.bat  :: Windows ARM64 (AnyCPU) -> CursorFlow-arm64.exe
 ```
-Compiles `src\*.cs` into `CursorFlow.exe` (~1 second).
+Compiles `src\*.cs` in ~1 second.
 
 ### Emergency cursor restore
 If you ever need to force-restore the default Windows cursor:
@@ -75,9 +76,10 @@ or run `restore_cursor.bat`.
 ### Сборка
 Ничего дополнительно ставить не нужно — используется встроенный компилятор Windows `csc.exe`:
 ```bat
-build.bat
+build.bat        :: Windows x64 -> CursorFlow.exe
+build_arm64.bat  :: Windows ARM64 (AnyCPU) -> CursorFlow-arm64.exe
 ```
-Компилирует `src\*.cs` в `CursorFlow.exe` (~1 секунда).
+Компилирует `src\*.cs` примерно за 1 секунду.
 
 ### Аварийное восстановление системного курсора
 Если нужно принудительно вернуть стандартный курсор Windows:

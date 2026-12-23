@@ -1,5 +1,6 @@
 # Build artifacts & local config
 CursorFlow.exe
+CursorFlow-arm64.exe
 settings.ini
 *.mp4
 *.log
