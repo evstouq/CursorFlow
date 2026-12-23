@@ -1,0 +1,80 @@
+lang.name=English
+app.title=CursorFlow
+app.subtitle=Smooth pendulum cursor · Pause hotkey: Ctrl+Alt+M
+app.status=v1.0 · Open Source
+app.enabled=Active
+app.tray.tooltip=CursorFlow — smooth cursor
+app.tray.settings=Settings...
+app.tray.pause=Pause (Ctrl+Alt+M)
+app.tray.resume=Resume (Ctrl+Alt+M)
+app.tray.restore=Restore system cursor
+app.tray.exit=Exit
+app.already_running=CursorFlow is already running in the system tray.
+
+tab.appearance=Appearance
+tab.physics=Physics
+tab.custom=Custom Cursor
+tab.system=System
+
+preview.arrow=Arrow
+preview.hand=Hand
+preview.ibeam=Text
+
+sec.style=STYLE & SHAPE
+sec.colors=COLORS & SHADOW
+sec.motion=PENDULUM PHYSICS
+sec.effects=EFFECTS
+sec.custom_cursor=CUSTOM CURSOR IMAGE
+sec.hotspot=CLICK POINT (HOTSPOT)
+sec.theme=THEME & LANGUAGE
+sec.behavior=BEHAVIOR & SAFETY
+
+lbl.style=Cursor shape
+lbl.size=Size
+lbl.outline=Outline width
+lbl.fill=Fill
+lbl.border=Outline
+lbl.swap=Swap
+lbl.shadow=Soft shadow
+lbl.shadow_opacity=Shadow intensity
+
+lbl.tilt=Tilt strength
+lbl.max_angle=Max angle
+lbl.stiffness=Spring stiffness
+lbl.damping=Damping smoothness
+lbl.squish=Micro-squish on click
+lbl.fps=Refresh rate
+
+lbl.custom_slot=Cursor slot
+lbl.custom_file=File (.png, .gif, .ani, .ico, .cur)
+lbl.custom_none=Not set (using vector cursor)
+lbl.custom_choose=Choose file...
+lbl.custom_clear=Reset
+lbl.hotspot_x=Hotspot X
+lbl.hotspot_y=Hotspot Y
+lbl.custom_hint=Import PNG/GIF/ANI/ICO/CUR — animation, pendulum physics, shadow, and auto-hide apply automatically.
+
+lbl.theme=Interface theme
+lbl.language=Language (locales/ folder)
+lbl.autohide=Auto-hide when idle
+lbl.autohide_sec=Idle timeout
+lbl.hide_capture=Hide from screenshots (Win+Shift+S)
+lbl.autopause=Auto-pause in fullscreen games
+lbl.startup=Start with Windows
+
+style.minimal=Minimal (slim)
+style.macos=macOS (classic)
+style.modern=Modern (Windows 11)
+style.stealth=Stealth (sharp)
+
+theme.steampulse=SteamPulse (warm orange)
+theme.dark=Dark
+theme.light=Light
+theme.system=System
+
+btn.reset=Reset defaults
+btn.hide=Minimize to tray
+unit.px=px
+unit.deg=°
+unit.sec=s
+unit.hz=Hz

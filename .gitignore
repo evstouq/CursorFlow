@@ -1,0 +1,17 @@
+# Build artifacts & local config
+CursorFlow.exe
+settings.ini
+*.mp4
+*.log
+*.pdb
+*.tmp
+
+# Legacy single-file prototype
+CursorFlow.cs
+
+# Local agent notes
+HANDOFF.md
+
+# OS junk
+Thumbs.db
+.DS_Store

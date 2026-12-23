@@ -1,0 +1,80 @@
+lang.name=Русский
+app.title=CursorFlow
+app.subtitle=Плавный курсор с физикой маятника · Пауза: Ctrl+Alt+M
+app.status=v1.0 · Open Source
+app.enabled=Активно
+app.tray.tooltip=CursorFlow — плавный курсор
+app.tray.settings=Настройки...
+app.tray.pause=Пауза (Ctrl+Alt+M)
+app.tray.resume=Включить (Ctrl+Alt+M)
+app.tray.restore=Восстановить системный курсор
+app.tray.exit=Выход
+app.already_running=CursorFlow уже запущен. Иконка находится в трее около часов.
+
+tab.appearance=Внешний вид
+tab.physics=Физика
+tab.custom=Свой курсор
+tab.system=Система
+
+preview.arrow=Стрелка
+preview.hand=Рука
+preview.ibeam=Текст
+
+sec.style=СТИЛЬ И ФОРМА
+sec.colors=ЦВЕТА И ТЕНЬ
+sec.motion=ФИЗИКА МАЯТНИКА
+sec.effects=ЭФФЕКТЫ
+sec.custom_cursor=ПОЛЬЗОВАТЕЛЬСКИЙ КУРСОР
+sec.hotspot=ТОЧКА КЛИКА (HOTSPOT)
+sec.theme=ТЕМА И ЯЗЫК
+sec.behavior=ПОВЕДЕНИЕ И БЕЗОПАСНОСТЬ
+
+lbl.style=Форма курсора
+lbl.size=Размер
+lbl.outline=Толщина обводки
+lbl.fill=Заливка
+lbl.border=Обводка
+lbl.swap=Поменять
+lbl.shadow=Мягкая тень
+lbl.shadow_opacity=Яркость тени
+
+lbl.tilt=Сила качания
+lbl.max_angle=Макс. угол
+lbl.stiffness=Жёсткость пружины
+lbl.damping=Плавность затухания
+lbl.squish=Микро-сжатие при клике
+lbl.fps=Частота отрисовки
+
+lbl.custom_slot=Слот курсора
+lbl.custom_file=Файл (.png, .gif, .ani, .ico, .cur)
+lbl.custom_none=Не выбран (используется векторный)
+lbl.custom_choose=Выбрать файл...
+lbl.custom_clear=Сбросить
+lbl.hotspot_x=Смещение X
+lbl.hotspot_y=Смещение Y
+lbl.custom_hint=Загрузите PNG/GIF/ANI/ICO/CUR — живая анимация, физика маятника, тень и автоскрытие применятся автоматически.
+
+lbl.theme=Тема интерфейса
+lbl.language=Язык (папка locales/)
+lbl.autohide=Скрывать при бездействии
+lbl.autohide_sec=Таймаут скрытия
+lbl.hide_capture=Скрывать на скриншотах (Win+Shift+S)
+lbl.autopause=Автопауза в полноэкранных играх
+lbl.startup=Запускать вместе с Windows
+
+style.minimal=Minimal (тонкий)
+style.macos=macOS (классический)
+style.modern=Modern (Windows 11)
+style.stealth=Stealth (острый)
+
+theme.steampulse=SteamPulse (тёплая оранжевая)
+theme.dark=Тёмная
+theme.light=Светлая
+theme.system=Как в системе
+
+btn.reset=Сбросить
+btn.hide=Свернуть в трей
+unit.px=px
+unit.deg=°
+unit.sec=с
+unit.hz=Гц

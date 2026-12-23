@@ -1,0 +1,80 @@
+lang.name=Українська
+app.title=CursorFlow
+app.subtitle=Плавний курсор із фізикою маятника · Пауза: Ctrl+Alt+M
+app.status=v1.0 · Open Source
+app.enabled=Активно
+app.tray.tooltip=CursorFlow — плавний курсор
+app.tray.settings=Налаштування...
+app.tray.pause=Пауза (Ctrl+Alt+M)
+app.tray.resume=Увімкнути (Ctrl+Alt+M)
+app.tray.restore=Відновити системний курсор
+app.tray.exit=Вихід
+app.already_running=CursorFlow вже запущено. Іконка знаходиться у треї біля годинника.
+
+tab.appearance=Вигляд
+tab.physics=Фізика
+tab.custom=Свій курсор
+tab.system=Система
+
+preview.arrow=Стрілка
+preview.hand=Рука
+preview.ibeam=Текст
+
+sec.style=СТИЛЬ І ФОРМА
+sec.colors=КОЛЬОРИ ТА ТІНЬ
+sec.motion=ФІЗИКА МАЯТНИКА
+sec.effects=ЕФЕКТИ
+sec.custom_cursor=ВЛАСНИЙ КУРСОР
+sec.hotspot=ТОЧКА КЛІКУ (HOTSPOT)
+sec.theme=ТЕМА ТА МОВА
+sec.behavior=ПОВЕДІНКА ТА БЕЗПЕКА
+
+lbl.style=Форма курсора
+lbl.size=Розмір
+lbl.outline=Товщина обводки
+lbl.fill=Заливка
+lbl.border=Обводка
+lbl.swap=Поміняти
+lbl.shadow=М'яка тінь
+lbl.shadow_opacity=Яскравість тіні
+
+lbl.tilt=Сила нахилу
+lbl.max_angle=Макс. кут
+lbl.stiffness=Жорсткість пружини
+lbl.damping=Плавність загасання
+lbl.squish=Мікро-стискання при кліку
+lbl.fps=Частота оновлення
+
+lbl.custom_slot=Слот курсора
+lbl.custom_file=Файл (.png, .gif, .ani, .ico, .cur)
+lbl.custom_none=Не вибрано (векторний)
+lbl.custom_choose=Вибрати файл...
+lbl.custom_clear=Скинути
+lbl.hotspot_x=Зміщення X
+lbl.hotspot_y=Зміщення Y
+lbl.custom_hint=Завантажте PNG/GIF/ANI/ICO/CUR — анімація, фізика маятника, тінь та автоприховування застосуються автоматично.
+
+lbl.theme=Тема інтерфейсу
+lbl.language=Мова (папка locales/)
+lbl.autohide=Приховувати при бездіяльності
+lbl.autohide_sec=Таймаут приховування
+lbl.hide_capture=Приховувати на скріншотах (Win+Shift+S)
+lbl.autopause=Автопауза в повноекранних іграх
+lbl.startup=Запускати разом із Windows
+
+style.minimal=Minimal (тонкий)
+style.macos=macOS (класичний)
+style.modern=Modern (Windows 11)
+style.stealth=Stealth (гострий)
+
+theme.steampulse=SteamPulse (тепла помаранчева)
+theme.dark=Темна
+theme.light=Світла
+theme.system=Як у системі
+
+btn.reset=Скинути
+btn.hide=Згорнути в трей
+unit.px=px
+unit.deg=°
+unit.sec=с
+unit.hz=Гц
