@@ -9,26 +9,26 @@
 
     <!-- Neutral metallic silver rim gradient -->
     <linearGradient id="rimGrad" x1="32" y1="24" x2="224" y2="232" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36"/>
       <stop offset="50%" stop-color="#A1A1AA" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#52525B" stop-opacity="0.28"/>
     </linearGradient>
 
     <!-- Subtle neutral radial ambient glow behind cursor -->
     <radialGradient id="ambientGlow" cx="126" cy="118" r="92" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
-      <stop offset="55%" stop-color="#D4D4D8" stop-opacity="0.05"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#D4D4D8" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
 
     <!-- Neutral motion trail fade gradients -->
-    <linearGradient id="trailGrad1" x1="118" y1="190" x2="198" y2="134" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F4F4F5" stop-opacity="0.72"/>
+    <linearGradient id="trailGrad1" x1="158" y1="172" x2="198" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F4F5" stop-opacity="0.78"/>
       <stop offset="100%" stop-color="#A1A1AA" stop-opacity="0.04"/>
     </linearGradient>
 
-    <linearGradient id="trailGrad2" x1="134" y1="202" x2="206" y2="156" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#D4D4D8" stop-opacity="0.42"/>
+    <linearGradient id="trailGrad2" x1="172" y1="184" x2="212" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4D4D8" stop-opacity="0.46"/>
       <stop offset="100%" stop-color="#71717A" stop-opacity="0"/>
     </linearGradient>
 
@@ -37,10 +37,6 @@
       <stop offset="0%" stop-color="#FFFFFF"/>
       <stop offset="100%" stop-color="#E4E4E7"/>
     </linearGradient>
-
-    <filter id="dropShadow" x="56" y="42" width="144" height="176" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.6"/>
-    </filter>
   </defs>
 
   <!-- Outer rounded squircle -->
@@ -53,14 +49,17 @@
   <rect x="14" y="14" width="228" height="228" rx="54" stroke="url(#rimGrad)" stroke-width="2.5"/>
 
   <!-- Pendulum motion flow arcs -->
-  <path d="M 118 190 A 98 98 0 0 0 198 134" stroke="url(#trailGrad1)" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-  <path d="M 134 202 A 116 116 0 0 0 206 156" stroke="url(#trailGrad2)" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M 159 171 A 134 134 0 0 0 202 128" stroke="url(#trailGrad1)" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+  <path d="M 174 182 A 152 152 0 0 0 214 140" stroke="url(#trailGrad2)" stroke-width="4" stroke-linecap="round" fill="none"/>
 
-  <!-- Pivot equilibrium dot near tip -->
-  <circle cx="88" cy="58" r="4.5" fill="#F4F4F5" fill-opacity="0.88"/>
-
-  <!-- Sleek vector cursor tilted gently in motion -->
-  <g filter="url(#dropShadow)" transform="translate(88, 58) rotate(-8)">
+  <!-- Sleek vector cursor tilted gently in motion (portable layered shadow, no clipped SVG filter) -->
+  <g transform="translate(88, 58) rotate(-8)">
+    <!-- Soft layered drop shadow -->
+    <path d="M 0 8 L 0 124 L 30 96 L 52 140 L 68 132 L 46 88 L 86 85 Z"
+          fill="#000000" fill-opacity="0.28" stroke="#000000" stroke-opacity="0.18" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M 0 6 L 0 122 L 30 94 L 52 138 L 68 130 L 46 86 L 86 83 Z"
+          fill="#000000" fill-opacity="0.38" stroke="#000000" stroke-opacity="0.22" stroke-width="8" stroke-linejoin="round"/>
+    <!-- Cursor body -->
     <path d="M 0 0 L 0 116 L 30 88 L 52 132 L 68 124 L 46 80 L 86 77 Z"
           fill="url(#cursorFill)"
           stroke="#18181B"
@@ -69,4 +68,7 @@
     <!-- Subtle inner highlight edge -->
     <path d="M 8 18 L 8 96 L 28 78" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.55"/>
   </g>
+
+  <!-- Pivot equilibrium dot near tip -->
+  <circle cx="88" cy="58" r="5" fill="#F4F4F5" fill-opacity="0.92"/>
 </svg>

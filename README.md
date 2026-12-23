@@ -20,6 +20,10 @@
 
 **CursorFlow** adds subtle, zero-lag pendulum tilt physics (inspired by Screen Studio) to your Windows mouse cursor without position inertia or input lag. Built purely on Win32 / .NET Framework (`csc.exe`, zero external dependencies).
 
+<p align="center">
+  <img src="assets/screenshot-en.png" width="460" alt="CursorFlow interface (English)" />
+</p>
+
 ### Features
 - **Smooth pendulum physics** — dedicated high-refresh render thread (up to 240 Hz), zero input lag, micro-squish on click.
 - **Ultra-lightweight** — ~0.2% CPU and ~20 MB RAM while minimized to tray.
@@ -53,6 +57,10 @@ or run `restore_cursor.bat`.
 ## 🇷🇺 Русский
 
 **CursorFlow** добавляет курсору Windows плавную физику маятника (как в Screen Studio, без input lag и инерции смещения). Написан на чистом Win32 / .NET Framework (`csc.exe`, без внешних зависимостей и установок).
+
+<p align="center">
+  <img src="assets/screenshot-ru.png" width="460" alt="Интерфейс CursorFlow (Русский)" />
+</p>
 
 ### Возможности
 - **Плавная физика маятника** — выделенный поток отрисовки (до 240 Гц), ноль задержки ввода, микро-сжатие при клике.
