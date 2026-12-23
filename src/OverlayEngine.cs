@@ -342,6 +342,41 @@ namespace CursorFlowApp
             }
         }
 
+        private static bool IsShellClassName(string c)
+        {
+            return c == "XamlExplorerHostIslandWindow" ||
+                   c == "MultitaskingViewFrame" ||
+                   c == "TaskSwitcherWnd" ||
+                   c == "TaskSwitcherOverlayWnd" ||
+                   c == "ForegroundStaging" ||
+                   c == "Windows.UI.Core.CoreWindow" ||
+                   c == "Shell_TrayWnd" ||
+                   c == "Shell_SecondaryTrayWnd" ||
+                   c == "TaskListThumbnailWnd" ||
+                   c == "NotifyIconOverflowWindow" ||
+                   c == "TopLevelWindowForOverflowXamlIsland" ||
+                   c == "TaskListOverlayWnd" ||
+                   c == "Shell_InputSwitchTopLevelWindow" ||
+                   c == "ControlCenterWindow";
+        }
+
+        private bool IsWindowShellOrTaskbar(IntPtr hwnd)
+        {
+            if (hwnd == IntPtr.Zero || hwnd == _hwnd) return false;
+            StringBuilder cls = new StringBuilder(64);
+            Native.GetClassName(hwnd, cls, cls.Capacity);
+            if (IsShellClassName(cls.ToString())) return true;
+
+            IntPtr root = Native.GetAncestor(hwnd, Native.GA_ROOT);
+            if (root != IntPtr.Zero && root != hwnd && root != _hwnd)
+            {
+                cls.Length = 0;
+                Native.GetClassName(root, cls, cls.Capacity);
+                if (IsShellClassName(cls.ToString())) return true;
+            }
+            return false;
+        }
+
         private bool IsSystemShellOverlayActive()
         {
             try
@@ -351,22 +386,16 @@ namespace CursorFlowApp
                 bool tabDown = (Native.GetAsyncKeyState(Native.VK_TAB) & 0x8000) != 0;
                 if (altDown && tabDown) return true;
 
+                // Foreground shell overlays (Alt+Tab, Start Menu, Search, Quick Settings)
                 IntPtr fg = Native.GetForegroundWindow();
-                if (fg == IntPtr.Zero || fg == _hwnd) return false;
+                if (IsWindowShellOrTaskbar(fg)) return true;
 
-                StringBuilder cls = new StringBuilder(64);
-                Native.GetClassName(fg, cls, cls.Capacity);
-                string c = cls.ToString();
-
-                // Windows 10/11 Alt+Tab, Task View, Start Menu, Search, Quick Settings
-                if (c == "XamlExplorerHostIslandWindow" ||
-                    c == "MultitaskingViewFrame" ||
-                    c == "TaskSwitcherWnd" ||
-                    c == "TaskSwitcherOverlayWnd" ||
-                    c == "ForegroundStaging" ||
-                    c == "Windows.UI.Core.CoreWindow")
+                // Window directly under cursor (taskbar, Windhawk taskbar, window thumbnail previews, tray overflow)
+                Native.POINT pt;
+                if (Native.GetCursorPos(out pt))
                 {
-                    return true;
+                    IntPtr under = Native.WindowFromPoint(pt);
+                    if (IsWindowShellOrTaskbar(under)) return true;
                 }
             }
             catch { }
@@ -460,8 +489,8 @@ namespace CursorFlowApp
                         continue;
                     }
 
-                    // Check Alt+Tab / Start Menu / Windows shell overlays (~16 times/sec, ~0% CPU)
-                    if (frameStart - lastShellCheck >= 0.06)
+                    // Check Alt+Tab / Start Menu / Taskbar / Thumbnail previews (~20 times/sec, ~0% CPU)
+                    if (frameStart - lastShellCheck >= 0.05)
                     {
                         lastShellCheck = frameStart;
                         bool shellActive = IsSystemShellOverlayActive();

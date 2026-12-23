@@ -238,6 +238,14 @@ namespace CursorFlowApp
         public static extern IntPtr GetForegroundWindow();
 
         [DllImport("user32.dll")]
+        public static extern IntPtr WindowFromPoint(POINT point);
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr GetAncestor(IntPtr hwnd, uint gaFlags);
+
+        public const uint GA_ROOT = 2;
+
+        [DllImport("user32.dll")]
         public static extern bool IsZoomed(IntPtr hWnd);
 
         [DllImport("user32.dll")]
