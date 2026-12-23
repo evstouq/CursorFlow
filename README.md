@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="96" height="96" alt="CursorFlow logo" />
+  <img src="assets/logo.png" width="96" height="96" alt="CursorFlow logo" />
 </p>
 
 <h1 align="center">CursorFlow</h1>
