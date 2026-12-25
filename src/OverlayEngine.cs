@@ -342,37 +342,100 @@ namespace CursorFlowApp
             }
         }
 
+        private static readonly HashSet<string> ShellProcessNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "openwith", "pickerhost", "shellexperiencehost", "startmenuexperiencehost",
+            "searchhost", "textinputhost", "lockapp", "shellhost", "crossdeviceresume"
+        };
+
         private static bool IsShellClassName(string c)
         {
-            return c == "XamlExplorerHostIslandWindow" ||
-                   c == "MultitaskingViewFrame" ||
-                   c == "TaskSwitcherWnd" ||
-                   c == "TaskSwitcherOverlayWnd" ||
-                   c == "ForegroundStaging" ||
-                   c == "Windows.UI.Core.CoreWindow" ||
-                   c == "Shell_TrayWnd" ||
-                   c == "Shell_SecondaryTrayWnd" ||
-                   c == "TaskListThumbnailWnd" ||
-                   c == "NotifyIconOverflowWindow" ||
-                   c == "TopLevelWindowForOverflowXamlIsland" ||
-                   c == "TaskListOverlayWnd" ||
-                   c == "Shell_InputSwitchTopLevelWindow" ||
-                   c == "ControlCenterWindow";
+            if (string.IsNullOrEmpty(c)) return false;
+            if (c == "#32768" ||
+                c == "XamlExplorerHostIslandWindow" ||
+                c == "MultitaskingViewFrame" ||
+                c == "TaskSwitcherWnd" ||
+                c == "TaskSwitcherOverlayWnd" ||
+                c == "ForegroundStaging" ||
+                c == "Windows.UI.Core.CoreWindow" ||
+                c == "Windows.UI.Popup" ||
+                c == "PopupHost" ||
+                c == "Shell_TrayWnd" ||
+                c == "Shell_SecondaryTrayWnd" ||
+                c == "TaskListThumbnailWnd" ||
+                c == "NotifyIconOverflowWindow" ||
+                c == "TopLevelWindowForOverflowXamlIsland" ||
+                c == "TaskListOverlayWnd" ||
+                c == "Shell_InputSwitchTopLevelWindow" ||
+                c == "ControlCenterWindow" ||
+                c == "Chrome_WidgetWin_2" ||
+                c == "MozillaDropShadowWindowClass")
+                return true;
+
+            // Qt popup menus / context menus (Telegram Desktop, etc.)
+            if (c.IndexOf("Qt", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                (c.IndexOf("Popup", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                 c.IndexOf("ToolSaveBits", StringComparison.OrdinalIgnoreCase) >= 0))
+                return true;
+
+            return false;
+        }
+
+        private static bool IsShellProcess(IntPtr hwnd)
+        {
+            try
+            {
+                uint pid;
+                Native.GetWindowThreadProcessId(hwnd, out pid);
+                if (pid == 0) return false;
+                using (Process proc = Process.GetProcessById((int)pid))
+                {
+                    return ShellProcessNames.Contains(proc.ProcessName);
+                }
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         private bool IsWindowShellOrTaskbar(IntPtr hwnd)
         {
             if (hwnd == IntPtr.Zero || hwnd == _hwnd) return false;
-            StringBuilder cls = new StringBuilder(64);
+            StringBuilder cls = new StringBuilder(96);
             Native.GetClassName(hwnd, cls, cls.Capacity);
             if (IsShellClassName(cls.ToString())) return true;
 
             IntPtr root = Native.GetAncestor(hwnd, Native.GA_ROOT);
-            if (root != IntPtr.Zero && root != hwnd && root != _hwnd)
+            IntPtr checkRoot = (root != IntPtr.Zero && root != _hwnd) ? root : hwnd;
+            if (checkRoot != hwnd)
             {
                 cls.Length = 0;
-                Native.GetClassName(root, cls, cls.Capacity);
+                Native.GetClassName(checkRoot, cls, cls.Capacity);
                 if (IsShellClassName(cls.ToString())) return true;
+            }
+
+            if (IsShellProcess(checkRoot)) return true;
+            return false;
+        }
+
+        private bool IsWindowAboveOverlay(IntPtr hwnd)
+        {
+            if (hwnd == IntPtr.Zero || hwnd == _hwnd || _hwnd == IntPtr.Zero) return false;
+            IntPtr root = Native.GetAncestor(hwnd, Native.GA_ROOT);
+            IntPtr target = (root != IntPtr.Zero && root != _hwnd) ? root : hwnd;
+            if (target == _hwnd) return false;
+
+            long exStyle = Native.GetWindowLongPtr(target, Native.GWL_EXSTYLE).ToInt64();
+            if ((exStyle & Native.WS_EX_TOPMOST) == 0) return false;
+
+            // Walk upward in Z-order from our overlay (bounded for 0% CPU overhead)
+            IntPtr cur = _hwnd;
+            for (int i = 0; i < 24; i++)
+            {
+                cur = Native.GetWindow(cur, Native.GW_HWNDPREV);
+                if (cur == IntPtr.Zero) break;
+                if (cur == target || cur == hwnd) return true;
             }
             return false;
         }
@@ -386,16 +449,19 @@ namespace CursorFlowApp
                 bool tabDown = (Native.GetAsyncKeyState(Native.VK_TAB) & 0x8000) != 0;
                 if (altDown && tabDown) return true;
 
-                // Foreground shell overlays (Alt+Tab, Start Menu, Search, Quick Settings)
+                // Foreground shell overlays (Alt+Tab, Start Menu, Search, Open With, Quick Settings)
                 IntPtr fg = Native.GetForegroundWindow();
                 if (IsWindowShellOrTaskbar(fg)) return true;
 
-                // Window directly under cursor (taskbar, Windhawk taskbar, window thumbnail previews, tray overflow)
+                // Window directly under cursor (taskbar, Windhawk, thumbnail previews, Telegram/Win32/Qt context menus, Open With)
                 Native.POINT pt;
                 if (Native.GetCursorPos(out pt))
                 {
                     IntPtr under = Native.WindowFromPoint(pt);
                     if (IsWindowShellOrTaskbar(under)) return true;
+
+                    // Any topmost popup/overlay currently rendered above our overlay window
+                    if (!_shellOverlayPaused && IsWindowAboveOverlay(under)) return true;
                 }
             }
             catch { }
